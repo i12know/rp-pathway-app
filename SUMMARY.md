@@ -21,7 +21,6 @@ rp-pathway-github-prep/
 |   +-- prd-part2-system-architecture.md
 |   +-- prd-appendix-b-waypoint-content.md
 |   +-- source-code-structure.md      # Plugin code organization guide
-|   +-- roadmap.pdf           # Visual roadmap PDF
 |
 +-- data/                     # Source data (single source of truth)
 |   +-- rp-pathway-waypoints.json         # All waypoint/track content

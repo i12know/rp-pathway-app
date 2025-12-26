@@ -1,6 +1,7 @@
-# RP Pathway App â€” Part 2: System Architecture
+# RP Pathway App — Part 2: System Architecture
 
-> **Revision:** December 2025 â€” ChMeetings-first approach + Builder-generated frontend  
+> **Updated:** December 26, 2025 — Removed ID prefix scheme; use clean label mapping
+> **Revision:** December 2025 — ChMeetings-first approach + Builder-generated frontend  
 > **Status:** Draft for review
 
 ---
@@ -8,52 +9,52 @@
 ## 1. Architecture Principles
 
 1. **ChMeetings is the system of record** for people, signups, group rosters, and progress tracking.
-2. **WordPress is the presentation layer** â€” map UI, waypoint content, and links to ChMeetings.
-3. **No duplicate data stores** â€” the plugin does not maintain signups or progress tables.
-4. **Guest-friendly** â€” no WordPress login required; public ChMeetings forms handle intake.
-5. **Minimal custom code** â€” leverage ChMeetings native features (forms, bulk actions, custom fields) before building middleware.
-6. **Generated frontend** â€” use https://github.com/i12know/wp-img-map-plugin-builder (an AI Studio tool built to generates WordPress plugin code for image maps, specifically noted as "for RP Pathway prototype") to generate map UI from JSON data; hand-code only what the Builder cannot produce.
+2. **WordPress is the presentation layer** — map UI, waypoint content, and links to ChMeetings.
+3. **No duplicate data stores** — the plugin does not maintain signups or progress tables.
+4. **Guest-friendly** — no WordPress login required; public ChMeetings forms handle intake.
+5. **Minimal custom code** — leverage ChMeetings native features (forms, bulk actions, custom fields) before building middleware.
+6. **Generated frontend** — use https://github.com/i12know/wp-img-map-plugin-builder (an AI Studio tool built to generates WordPress plugin code for image maps, specifically noted as "for RP Pathway prototype") to generate map UI from JSON data; hand-code only what the Builder cannot produce.
 
 ---
 
 ## 2. System Context
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                        VISITOR / MEMBER                         â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                              â”‚
-                              â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                  RP WEBSITE (WordPress + Divi)                  â”‚
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”‚
-â”‚  â”‚              RP Pathway Plugin (Presentation)             â”‚  â”‚
-â”‚  â”‚  â€¢ Generated shortcode renders map + hotspots             â”‚  â”‚
-â”‚  â”‚  â€¢ Waypoint content from JSON data file                   â”‚  â”‚
-â”‚  â”‚  â€¢ Detail panel with CTA buttons                          â”‚  â”‚
-â”‚  â”‚  â€¢ Links/embeds to ChMeetings forms                       â”‚  â”‚
-â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                              â”‚
-                              â”‚ Links / Embeds
-                              â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                   CHMEETINGS (System of Record)                 â”‚
-â”‚  â€¢ People profiles + custom fields (My Pathway, Curriculum)    â”‚
-â”‚  â€¢ Forms (public intake)                                        â”‚
-â”‚  â€¢ Groups (curriculum rosters)                                  â”‚
-â”‚  â€¢ Events (cohort scheduling)                                   â”‚
-â”‚  â€¢ Follow-ups (staff workflow)                                  â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                              â”‚
-                              â”‚ Phase 4 (Future)
-                              â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                 DISCIPLE.TOOLS (Future - Phase 4)               â”‚
-â”‚  â€¢ Distributed disciplemaker tracking                           â”‚
-â”‚  â€¢ Missional community coordination                             â”‚
-â”‚  â€¢ Advanced reporting                                           â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌─────────────────────────────────────────────────────────────┐
+│                    VISITOR / MEMBER                         │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│              RP WEBSITE (WordPress + Divi)                  │
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │              RP Pathway Plugin (Presentation)         │  │
+│  │  • Generated shortcode renders map + hotspots         │  │
+│  │  • Waypoint content from JSON data file               │  │
+│  │  • Detail panel with CTA buttons                      │  │
+│  │  • Links/embeds to ChMeetings forms                   │  │
+│  └───────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              │ Links / Embeds
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   CHMEETINGS (System of Record)             │
+│  • People profiles + custom fields (My Pathway, Curriculum) │
+│  • Forms (public intake)                                    │
+│  • Groups (curriculum rosters)                              │
+│  • Events (cohort scheduling)                               │
+│  • Follow-ups (staff workflow)                              │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              │ Phase 4 (Future)
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 DISCIPLE.TOOLS (Future - Phase 4)           │
+│  • Distributed disciplemaker tracking                       │
+│  • Missional community coordination                         │
+│  • Advanced reporting                                       │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -126,9 +127,9 @@ For MVP, waypoint content is stored in a JSON file rather than a WordPress CPT. 
 If content changes frequently or non-developers need to edit, migrate to `rp_waypoint` CPT:
 
 **Post fields:**
-- `post_title` â€” Waypoint name
-- `post_content` â€” Full explanation
-- `post_name` â€” Stable slug/ID (= waypoint_id)
+- `post_title` — Waypoint name
+- `post_content` — Full explanation
+- `post_name` — Stable slug/ID (= waypoint_id)
 
 **Post meta fields:**
 
@@ -173,20 +174,20 @@ ChMeetings handles all user data. No `wp_rp_signups`, `wp_rp_progress`, or simil
 ### 5.1 Generation Workflow
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                    CONTENT WORKFLOW                             â”‚
-â”‚                                                                 â”‚
-â”‚  rp-pathway-waypoints.json                                      â”‚
-â”‚         â”‚                                                       â”‚
-â”‚         â–¼                                                       â”‚
-â”‚  wp-img-map-plugin-builder (GitHub tool)                        â”‚
-â”‚         â”‚                                                       â”‚
-â”‚         â–¼                                                       â”‚
-â”‚  wp-image-map-rp-pathway/ (generated plugin)                    â”‚
-â”‚         â”‚                                                       â”‚
-â”‚         â–¼                                                       â”‚
-â”‚  Install in WordPress                                           â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌─────────────────────────────────────────────────────────────┐
+│                    CONTENT WORKFLOW                             │
+│                                                                 │
+│  rp-pathway-waypoints.json                                      │
+│         │                                                       │
+│         ▼                                                       │
+│  wp-img-map-plugin-builder (GitHub tool)                        │
+│         │                                                       │
+│         ▼                                                       │
+│  wp-image-map-rp-pathway/ (generated plugin)                    │
+│         │                                                       │
+│         ▼                                                       │
+│  Install in WordPress                                           │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 **To update content:**
@@ -198,10 +199,10 @@ ChMeetings handles all user data. No `wp_rp_signups`, `wp_rp_progress`, or simil
 
 ```
 wp-image-map-rp-pathway/
-â”œâ”€â”€ wp-image-map-rp-pathway.php    # Main plugin file (generated)
-â”œâ”€â”€ assets/
-â”‚   â””â”€â”€ map-image.png              # Pathway map (1080x1080)
-â””â”€â”€ readme.txt                     # Plugin metadata
+├── wp-image-map-rp-pathway.php    # Main plugin file (generated)
+├── assets/
+│   └── map-image.png              # Pathway map (1080x1080)
+└── readme.txt                     # Plugin metadata
 ```
 
 The generated plugin contains:
@@ -218,8 +219,8 @@ The generated plugin contains:
 ```
 
 Future shortcode parameters (requires Builder enhancement):
-- `lang="vi"` â€” Vietnamese content
-- `stage="meeting-jesus"` â€” Filter to single waypoint
+- `lang="vi"` — Vietnamese content
+- `stage="meeting-jesus"` — Filter to single waypoint
 
 ### 5.4 REST API Endpoints (Deferred)
 
@@ -240,68 +241,70 @@ If needed later for dynamic content:
 
 Create these in ChMeetings Admin > Settings > Custom Fields.
 
-**IMPORTANT: ID Prefix Convention**
-
-All ChMeetings labels must include the canonical `track_id` as a prefix to prevent naming drift. Format: `{track_id}: {Human-Readable Label}`
-
-This ensures stable IDs even if someone edits the human-readable portion later.
-
 **Field: My Pathway** (Checkbox - 8 options; multi-select)
 ```
-- meeting-jesus: Read through Jesus' Life
-- starting-foundations: Understand Faith Foundations
-- baptism-membership: Commit to Jesus + a Church
-- spiritual-rhythms: Establish Spiritual Rhythms
-- gospel-in-life: Live the Gospel in Life
-- disciplemaking: Become a Disciplemaker
-- ministry-skills: Develop Ministry Skills
-- multiply-community: Multiply Gospel Community
+- Read through Jesus' Life
+- Understand Faith Foundations
+- Commit to Jesus + a Church
+- Establish Spiritual Rhythms
+- Live the Gospel in Life
+- Become a Disciplemaker
+- Develop Ministry Skills
+- Multiply Gospel Community
 ```
 Interpretation: checked = Waypoint milestone completed (self-reported or admin). "In progress" is inferred from Curriculum Group membership / cohort enrollment.
 
 **Field: Curriculum Completed** (Checkbox - multiple select)
 ```
-- life-issues: Gospel of John (Life Issues)
-- brown-booklet: The Life and Teaching of Jesus
-- jfs: Just for Starters
-- eight-habits: 8 Habits for Growth
-- exp-god: Experiencing God
-- pdl: Purpose Driven Life
-- rooted: Rooted
-- rpms-groups: RPMs-TEAMS Growth-Groups
-- gospel-in-life: Gospel in Life
-- dm-journey: 40-Day Disciple-Making Journey
-- dm-workshop: 4 Chairs Discipleship
-- strategy: SonLife Strategy
-- foundation: Foundation of Ministry
-- foundation-cohort: Coaching Cohort on Foundation of Ministry
-[Add others as needed with track_id prefix]
+- Gospel of John (Life Issues)
+- The Life and Teaching of Jesus
+- Just for Starters
+- 8 Habits for Growth
+- Experiencing God
+- Purpose Driven Life
+- Rooted
+- RPMs-TEAMS Growth-Groups
+- Gospel in Life
+- 40-Day Disciple-Making Journey
+- 4 Chairs Discipleship
+- SonLife Strategy
+- Foundation of Ministry
+- Coaching Cohort on Foundation of Ministry
+[Add others as needed]
 ```
 
 **Field: Verified to Lead** (Checkbox - multiple select; office staff only)
-- Option labels match Curriculum Completed exactly (including ID prefix)
+- Option labels match Curriculum Completed exactly
 - Meaning: leader-verified completion (eligible to mentor/lead others through that track)
+
+**Label Stability:**
+ChMeetings labels must match the canonical names in `rp-pathway-waypoints.json`. If you need to rename a curriculum:
+1. Update the JSON file's `my_pathway_label` or track `name`
+2. Update ChMeetings labels to match
+3. Document the change in admin notes
+
+Do not rename fields in ChMeetings without coordinating with the technical team.
 
 ### 6.2 Curriculum Groups
 
-Create one ChMeetings Group per curriculum track. Use ID prefix in group names.
+Create one ChMeetings Group per curriculum track.
 
 | Group Name | Waypoint | Notes |
 |------------|----------|-------|
-| life-issues: Gospel of John (Life Issues) | Meeting Jesus | Disable Group Chat |
-| brown-booklet: The Life and Teaching of Jesus | Meeting Jesus | Disable Group Chat |
-| jfs: Just for Starters | Starting Foundations | Disable Group Chat |
-| eight-habits: 8 Habits for Growth | Establishing Rhythms | Disable Group Chat |
-| exp-god: Experiencing God | Establishing Rhythms | Disable Group Chat |
-| pdl: Purpose Driven Life | Establishing Rhythms | Disable Group Chat |
-| rooted: Rooted | Establishing Rhythms | Disable Group Chat |
-| rpms-groups: RPMs-TEAMS Growth-Groups | Establishing Rhythms | Disable Group Chat |
-| gospel-in-life: Gospel in Life | Living the Gospel | Disable Group Chat |
-| dm-journey: 40-Day Disciple-Making Journey | Changing Lives | Disable Group Chat |
-| dm-workshop: 4 Chairs Discipleship | Changing Lives | Disable Group Chat |
-| strategy: SonLife Strategy | Advancing God's Movement | Disable Group Chat |
-| foundation: Foundation of Ministry | Advancing God's Movement | Disable Group Chat |
-| foundation-cohort: Coaching Cohort on Foundation of Ministry | Advancing God's Movement | Disable Group Chat |
+| Gospel of John (Life Issues) | Meeting Jesus | Disable Group Chat |
+| The Life and Teaching of Jesus | Meeting Jesus | Disable Group Chat |
+| Just for Starters | Starting Foundations | Disable Group Chat |
+| 8 Habits for Growth | Establishing Rhythms | Disable Group Chat |
+| Experiencing God | Establishing Rhythms | Disable Group Chat |
+| Purpose Driven Life | Establishing Rhythms | Disable Group Chat |
+| Rooted | Establishing Rhythms | Disable Group Chat |
+| RPMs-TEAMS Growth-Groups | Establishing Rhythms | Disable Group Chat |
+| Gospel in Life | Living the Gospel | Disable Group Chat |
+| 40-Day Disciple-Making Journey | Changing Lives | Disable Group Chat |
+| 4 Chairs Discipleship | Changing Lives | Disable Group Chat |
+| SonLife Strategy | Advancing God's Movement | Disable Group Chat |
+| Foundation of Ministry | Advancing God's Movement | Disable Group Chat |
+| Coaching Cohort on Foundation of Ministry | Advancing God's Movement | Disable Group Chat |
 
 **Group Leader = Disciplemaker** (operational convention)
 
@@ -313,8 +316,7 @@ Create ChMeetings Forms for each CTA:
 - Fields: Name, Email, Phone, Preferred Language
 - Curriculum Group (dropdown matching group names)
 - Status: "Want to go through it" / "Completed and can help others"
-- Conditional: If can help others â†’ "Who helped you?" (optional)
-- Store/submit the hidden field of track_id alongside the selected curriculum (even if the display label changes later).
+- Conditional: If can help others → "Who helped you?" (optional)
 
 **Form: Request for Materials to Mentor**
 - Mentor Fields: Name, Email, Phone
@@ -336,8 +338,8 @@ Create ChMeetings Forms for each CTA:
 3. Admin updates "My Pathway" custom field (use automations if available)
 4. Admin adds person to appropriate Curriculum Group
 5. If person requests to help/mentor, Admin marks "Verified to Lead" for that track (after verification).
-6. If Mentor is available â†’ Admin assigns Mentor as Group Leader
-7. If materials requested â†’ Admin fulfills request
+6. If Mentor is available → Admin assigns Mentor as Group Leader
+7. If materials requested → Admin fulfills request
 8. Admin creates Follow-up task for shepherd/staff with Group Mentor
 ```
 
@@ -357,7 +359,7 @@ The map UI is generated by `wp-img-map-plugin-builder` from `rp-pathway-waypoint
 
 | Property | Value |
 |----------|-------|
-| Dimensions | 1080 Ã— 1080 px (1:1 aspect ratio) |
+| Dimensions | 1080 × 1080 px (1:1 aspect ratio) |
 | Format | PNG with transparency support |
 | File size | < 500KB (optimize with TinyPNG) |
 | Responsive | CSS `width: 100%; height: auto;` |
@@ -398,18 +400,18 @@ Generated as:
 
 ```
 Desktop (>768px):
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                  â”‚   Detail    â”‚
-â”‚      Map         â”‚   Panel     â”‚
-â”‚                  â”‚             â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌──────────────────┬─────────────┐
+│                  │   Detail    │
+│      Map         │   Panel     │
+│                  │             │
+└──────────────────┴─────────────┘
 
-Mobile (â‰¤768px):
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚      Map         â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚   Detail Panel   â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+Mobile (≤768px):
+┌──────────────────┐
+│      Map         │
+├──────────────────┤
+│   Detail Panel   │
+└──────────────────┘
 ```
 
 ### 7.6 Data Embedding Strategy
@@ -456,12 +458,12 @@ For MVP, content is managed via JSON file. Admin UI deferred to Phase 2.
 
 ```
 RP Pathway (top-level menu)
-â”œâ”€â”€ Dashboard        # Quick stats, getting started
-â”œâ”€â”€ All Waypoints    # CPT list
-â”œâ”€â”€ Add New Waypoint # CPT editor
-â”œâ”€â”€ Stages           # Taxonomy manager
-â”œâ”€â”€ Categories       # Taxonomy manager
-â””â”€â”€ Settings         # Plugin configuration
+├── Dashboard        # Quick stats, getting started
+├── All Waypoints    # CPT list
+├── Add New Waypoint # CPT editor
+├── Stages           # Taxonomy manager
+├── Categories       # Taxonomy manager
+└── Settings         # Plugin configuration
 ```
 
 ### 8.2 Future: Waypoint Editor
@@ -574,7 +576,7 @@ See Appendix A for placeholder scope.
 | 7 | Hard-gated prerequisites only change CTA behavior, not content visibility | Keep exploration open; gate only commitment actions | Dec 2025 |
 | 8 | Generate frontend via wp-img-map-plugin-builder | Reduces custom code; content changes via JSON re-generation; can revert to hand-coded plugin if Builder proves insufficient | Dec 2025 |
 | 9 | JSON file as content source for MVP | Faster iteration than CPT; migrate to CPT in Phase 2 if non-developers need to edit | Dec 2025 |
-| 10 | ID prefix convention in ChMeetings labels | Format: `{track_id}: {Human Label}`. Prevents naming drift; IDs remain stable even if display text changes | Dec 2025 |
+| 10 | ChMeetings labels must match canonical names from JSON | Prevents mapping drift; requires coordination before renaming; documented in admin notes | Dec 2025 |
 | 11 | Target: embed waypoint data as JSON blob, not HTML data attributes | Reduces XSS/escaping risk; safer for bilingual content. Current Builder uses attributes; update planned | Dec 2025 |
 | 12 | Phase 3 API integration is read-only | Do not assume ChMeetings write endpoints available; personalization overlay only | Dec 2025 |
 
@@ -584,12 +586,12 @@ See Appendix A for placeholder scope.
 
 | # | Question | Owner | Status |
 |---|----------|-------|--------|
-| 1 | Final map artwork â€” who provides/revises? | â€” | Open |
-| 2 | Exact ChMeetings form URLs for each waypoint | â€” | Open |
-| 3 | Who triages form submissions (staff capacity)? | â€” | Open |
-| 4 | ~~Hotspot coordinates for all 8+ waypoints~~ | George | Resolved â€” estimated in JSON, refine with Builder |
-| 5 | Vietnamese content â€” who translates/reviews? | â€” | Open |
-| 6 | Builder enhancements needed (tracks display, multi-CTA) | George | In Progress â€” GitHub issue created |
+| 1 | Final map artwork — who provides/revises? | — | Open |
+| 2 | Exact ChMeetings form URLs for each waypoint | — | Open |
+| 3 | Who triages form submissions (staff capacity)? | — | Open |
+| 4 | ~~Hotspot coordinates for all 8+ waypoints~~ | George | Resolved — estimated in JSON, refine with Builder |
+| 5 | Vietnamese content — who translates/reviews? | — | Open |
+| 6 | Builder enhancements needed (tracks display, multi-CTA) | George | In Progress — GitHub issue created |
 
 ---
 
@@ -636,4 +638,4 @@ The JSON file is the canonical content source for MVP. It contains:
 - Hotspot coordinates (percentage-based)
 - Config for panel placeholder text and CTA labels
 
-**Workflow:** Edit JSON â†’ Run Builder â†’ Deploy generated plugin
+**Workflow:** Edit JSON → Run Builder → Deploy generated plugin

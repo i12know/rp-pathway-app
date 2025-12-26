@@ -37,7 +37,6 @@ rp-pathway/
 |   +-- prd-part2-system-architecture.md
 |   +-- prd-appendix-b-waypoint-content.md
 |   +-- source-code-structure.md       # Plugin code organization
-|   +-- roadmap.pdf
 +-- data/                              # Source data
 |   +-- rp-pathway-waypoints.json      # Canonical waypoint data
 |   +-- rp-pathway-waypoints-README.md # Data schema documentation
