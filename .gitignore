@@ -1,0 +1,48 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+.directory
+
+# Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Node (if using builder locally)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Generated plugin output & releases
+# Keep generated code in src/generated/, but ignore builder artifacts
+src/generated/node_modules/
+src/generated/**/*.zip
+
+# Ignore release ZIP files but keep structure
+releases/**/*.zip
+
+# Keep these files in releases
+!releases/**/README.md
+!releases/**/RELEASE_NOTES.md
+
+# Build artifacts
+dist/
+build/
+*.tmp
+*.bak
+*.log

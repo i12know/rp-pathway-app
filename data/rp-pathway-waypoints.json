@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "generated": "2025-12-25",
+  "map": {
+    "image": "pathway-map.png",
+    "dimensions": { "width": 1080, "height": 1080 },
+    "aspectRatio": "1:1"
+  },
+  "config": {
+    "defaultLanguage": "en",
+    "ctaLabel": "Sign Up",
+    "ctaLabelHelp": "Help Me Choose",
+    "panelPlaceholder": {
+      "title": "Select a waypoint",
+      "description": "Click or tap on a location to learn more about that step in the discipleship journey."
+    }
+  },
+  "waypoints": [
+    {
+      "waypoint_id": "meeting-jesus",
+      "my_pathway_label": "Read through Jesus' Life",
+      "display_name": "Meeting Jesus",
+      "stage": "upward",
+      "type": "cohort-based",
+      "for": "The spiritually curious",
+      "summary": "We begin with the question: Who is Jesus? Whether you're a skeptic, seeker, or simply unsure, we invite you into guided conversations through the Gospel of John.",
+      "full_description": "We begin with the question: Who is Jesus? Whether you're a skeptic, seeker, or simply unsure, we invite you into guided conversations through the Gospel of John. Each session explores deep questions like \"Why trust the Bible?\" and \"What must I do to have eternal life?\" It's one-on-one, relational, and safe. No pressureâ€”just honest exploration.",
+      "prerequisites_recommended": [],
+      "prerequisites_hard": [],
+      "next_steps": ["starting-foundations", "baptism-membership"],
+      "hotspots": [
+        {
+          "label": "Gospel of John",
+          "position": { "x": 28.9, "y": 9.5, "width": 8.8, "height": 5.0 },
+          "note": "Boat and sign in water area"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "life-issues",
+          "name": "Gospel of John (Life Issues)",
+          "format": "Trail (1:1)",
+          "duration": "7-12 sessions",
+          "description": "Guided exploration of John's Gospel with discussion questions",
+          "cta_url": "",
+          "is_primary": true
+        },
+        {
+          "track_id": "brown-booklet",
+          "name": "The Life and Teaching of Jesus",
+          "format": "Group",
+          "duration": "6-8 weeks",
+          "description": "Survey of Jesus' life for seekers",
+          "cta_url": "",
+          "is_primary": false
+        }
+      ]
+    },
+    {
+      "waypoint_id": "starting-foundations",
+      "my_pathway_label": "Understand Faith Foundations",
+      "display_name": "Starting Foundations",
+      "stage": "upward",
+      "type": "cohort-based",
+      "for": "Those ready to follow Jesus and take first steps",
+      "summary": "Seven key building blocks covering grace, faith, obedience, scripture, prayer, discipleship, and mission. The ideal stage for preparing for baptism.",
+      "full_description": "If you've come to believe in Jesus and want to build your life on Him, we begin with seven key building blocks using Just for Starters. These lessons cover grace, faith, obedience, scripture, prayer, discipleship, and mission. This is also the ideal stage for preparing for baptism and/or joining the RP faith community. Foundations aren't flashyâ€”but they are essential.",
+      "prerequisites_recommended": ["meeting-jesus"],
+      "prerequisites_hard": [],
+      "next_steps": ["baptism-membership", "spiritual-rhythms"],
+      "hotspots": [
+        {
+          "label": "Just for Starters",
+          "position": { "x": 15.0, "y": 21.0, "width": 8.5, "height": 5.6 },
+          "note": "Sign near shore"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "jfs",
+          "name": "Just for Starters",
+          "format": "Trail (1:1) or Group",
+          "duration": "7 sessions",
+          "description": "Seven building blocks for new believers",
+          "cta_url": "",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "waypoint_id": "baptism-membership",
+      "my_pathway_label": "Commit to Jesus + a Church",
+      "display_name": "Baptism & Membership",
+      "stage": "upward",
+      "type": "milestone",
+      "for": "Those ready to publicly commit",
+      "summary": "Baptism is your public declaration of faith in Jesus. Church membership is your commitment to walk with a local body of believers.",
+      "full_description": "Baptism is your public declaration of faith in Jesus. Church membership is your commitment to walk with a local body of believers. These aren't requirements to be savedâ€”they're responses to being saved.",
+      "prerequisites_recommended": ["starting-foundations"],
+      "prerequisites_hard": [],
+      "next_steps": ["spiritual-rhythms"],
+      "hotspots": [
+        {
+          "label": "Faith Decisions",
+          "position": { "x": 20.0, "y": 32.0, "width": 10.0, "height": 8.0 },
+          "note": "Pool/cross area with traffic circle"
+        }
+      ],
+      "tracks": [],
+      "profile_flags": ["baptized_date", "membership_date", "membership_renewal_date"]
+    },
+    {
+      "waypoint_id": "spiritual-rhythms",
+      "my_pathway_label": "Establish Spiritual Rhythms",
+      "display_name": "Establishing Rhythms",
+      "stage": "inward",
+      "type": "cohort-based",
+      "for": "Growing believers who want to live out their faith",
+      "summary": "Develop the 3 spiritual rhythms that help your faith take root: Upward (with God), Inward (with RP), and Outward (with the world).",
+      "full_description": "Now it's time to develop the 3 spiritual rhythms that help your faith take root in daily life: Upward (with God), Inward (with RP), and Outward (with the world). Choose from several paths depending on your context.",
+      "prerequisites_recommended": ["starting-foundations", "baptism-membership"],
+      "prerequisites_hard": [],
+      "next_steps": ["gospel-in-life"],
+      "hotspots": [
+        {
+          "label": "Rooted",
+          "position": { "x": 44.0, "y": 17.0, "width": 7.0, "height": 4.0 },
+          "note": "Sign in forest/park area"
+        },
+        {
+          "label": "8 Habits for Growth",
+          "position": { "x": 33.0, "y": 58.0, "width": 9.0, "height": 5.0 },
+          "note": "Sign near maze"
+        },
+        {
+          "label": "Experiencing God",
+          "position": { "x": 16.0, "y": 56.0, "width": 9.0, "height": 5.0 },
+          "note": "Sign in city left side"
+        },
+        {
+          "label": "Purpose Driven Life",
+          "position": { "x": 28.0, "y": 45.0, "width": 9.0, "height": 5.0 },
+          "note": "Sign near rainbow bridge"
+        },
+        {
+          "label": "RPMs-TEAMS Growth-Groups",
+          "position": { "x": 5.0, "y": 70.0, "width": 10.0, "height": 5.0 },
+          "note": "Highway sign bottom-left"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "eight-habits",
+          "name": "8 Habits for Growth",
+          "format": "Group",
+          "duration": "8 weeks",
+          "description": "Simple, sustainable practices for lasting transformation",
+          "cta_url": "",
+          "is_primary": false
+        },
+        {
+          "track_id": "exp-god",
+          "name": "Experiencing God",
+          "format": "Group",
+          "duration": "12 weeks",
+          "description": "Cultivate intimacy with God and learn to recognize His voice",
+          "cta_url": "",
+          "is_primary": false
+        },
+        {
+          "track_id": "pdl",
+          "name": "Purpose Driven Life",
+          "format": "Group",
+          "duration": "6 weeks",
+          "description": "Explore meaning and calling in God's purposes",
+          "cta_url": "",
+          "is_primary": false
+        },
+        {
+          "track_id": "rooted",
+          "name": "Rooted",
+          "format": "Group",
+          "duration": "10 weeks",
+          "description": "Immerse in community and shared spiritual practices",
+          "cta_url": "",
+          "is_primary": true
+        },
+        {
+          "track_id": "rpms-groups",
+          "name": "RPMs-TEAMS Growth-Groups",
+          "format": "Huddle or Group",
+          "duration": "Varied",
+          "description": "Holistic health framework: Relational, Physical, Mental/Emotional, Spiritual",
+          "cta_url": "",
+          "is_primary": false
+        }
+      ]
+    },
+    {
+      "waypoint_id": "gospel-in-life",
+      "my_pathway_label": "Live the Gospel in Life",
+      "display_name": "Living the Gospel",
+      "stage": "outward",
+      "type": "cohort-based",
+      "for": "Those eager to live out Gospel-shaped community and theology",
+      "summary": "Explore how the Gospel reshapes work, justice, relationships, and identity using Tim Keller's Gospel in Life curriculum.",
+      "full_description": "As your walk deepens, we invite you to explore the distinctives that define our community. Using Tim Keller's Gospel in Life, you'll explore how the Gospel reshapes work, justice, relationships, and identity. This isn't just about learningâ€”it's about transformation that spills into all of life.",
+      "prerequisites_recommended": ["spiritual-rhythms"],
+      "prerequisites_hard": [],
+      "next_steps": ["disciplemaking"],
+      "hotspots": [
+        {
+          "label": "Gospel in Life",
+          "position": { "x": 56.0, "y": 68.0, "width": 9.0, "height": 5.0 },
+          "note": "Sign in metro downtown area"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "gospel-in-life",
+          "name": "Gospel in Life",
+          "format": "Group",
+          "duration": "8 weeks",
+          "description": "Tim Keller curriculum on Gospel-shaped living",
+          "cta_url": "",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "waypoint_id": "disciplemaking",
+      "my_pathway_label": "Become a Disciplemaker",
+      "display_name": "Changing Lives",
+      "stage": "outward",
+      "type": "cohort-based",
+      "for": "Disciples ready to make disciples",
+      "summary": "Learn how Jesus made disciples. Through the Disciple-Making Journey, you'll be trained to follow Jesus' model of investing in others.",
+      "full_description": "Jesus didn't just call us to follow Himâ€”He called us to make disciples. At this stage, we learn how He did that. Through the Disciple-Making Journey, you'll be trained to follow Jesus' model of investing in others. You don't need to be perfect. You just need to be willing.",
+      "prerequisites_recommended": ["baptism-membership", "spiritual-rhythms"],
+      "prerequisites_hard": [],
+      "next_steps": ["ministry-skills"],
+      "hotspots": [
+        {
+          "label": "40-Day Discipleship Journey",
+          "position": { "x": 64.0, "y": 51.0, "width": 10.0, "height": 5.0 },
+          "note": "Sign near lodges"
+        },
+        {
+          "label": "4-Chair Discipleship",
+          "position": { "x": 74.0, "y": 43.0, "width": 10.0, "height": 5.0 },
+          "note": "Yellow sign near ski lifts"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "dm-journey",
+          "name": "40-Day Disciple-Making Journey",
+          "format": "Group",
+          "duration": "40 days",
+          "description": "Sonlife curriculum following 4 Chairs Discipleship",
+          "cta_url": "",
+          "is_primary": true
+        },
+        {
+          "track_id": "dm-workshop",
+          "name": "4 Chairs Discipleship",
+          "format": "Workshop",
+          "duration": "4 hours",
+          "description": "Workshop on intentional disciple-making",
+          "cta_url": "",
+          "is_primary": false
+        }
+      ]
+    },
+    {
+      "waypoint_id": "ministry-skills",
+      "my_pathway_label": "Develop Ministry Skills",
+      "display_name": "Discovering Gifts & Getting Equipped",
+      "stage": "outward",
+      "type": "cohort-based",
+      "for": "Those ready to discover how God has designed them and gain practical ministry skills",
+      "summary": "Discover your spiritual gifts, develop practical ministry skills, and gain confidence for the work God is calling you to.",
+      "full_description": "As you journey deeper with Jesus, a beautiful question emerges: How has God uniquely wired me to serve? This is the stage where we help you discover your spiritual gifts, develop practical ministry skills, and gain confidence for the work God is calling you to. Think of this as your ministry supply outpostâ€”a place to pause, assess, train, and gather tools for the road ahead.",
+      "prerequisites_recommended": ["baptism-membership", "spiritual-rhythms", "disciplemaking"],
+      "prerequisites_hard": [],
+      "next_steps": ["multiply-community"],
+      "hotspots": [
+        {
+          "label": "Training Outposts",
+          "position": { "x": 60.0, "y": 38.0, "width": 10.0, "height": 5.0 },
+          "note": "Lodges area sign"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "gift-assessment",
+          "name": "Spiritual Gifts Assessment",
+          "format": "Self-paced",
+          "duration": "1 session",
+          "description": "Discover how God has uniquely wired you for service",
+          "cta_url": "",
+          "is_primary": false
+        },
+        {
+          "track_id": "acld-preaching",
+          "name": "Lay Preaching Course",
+          "format": "Online course",
+          "duration": "9 months",
+          "description": "Learn to study Scripture and communicate God's Word",
+          "cta_url": "",
+          "is_primary": false
+        },
+        {
+          "track_id": "fomo",
+          "name": "Evangelism Training",
+          "format": "Huddle",
+          "duration": "4 weeks",
+          "description": "Overcome fear and practice inviting others to Jesus",
+          "cta_url": "",
+          "is_primary": false
+        },
+        {
+          "track_id": "stephen-express",
+          "name": "Care & Counsel Basics",
+          "format": "Group",
+          "duration": "6 hours",
+          "description": "Skills for walking alongside others in crisis or struggle",
+          "cta_url": "",
+          "is_primary": false
+        },
+        {
+          "track_id": "tbd-a",
+          "name": "Leadership Essentials",
+          "format": "Group",
+          "duration": "6 weeks",
+          "description": "Servant-hearted, mission-focused, people-developing leadership",
+          "cta_url": "",
+          "is_primary": false
+        },
+        {
+          "track_id": "tbd-b",
+          "name": "Ministry Skills Workshops",
+          "format": "Workshop",
+          "duration": "Varies",
+          "description": "Small group facilitation, prayer ministry, hospitality, worship leading",
+          "cta_url": "",
+          "is_primary": false
+        }
+      ]
+    },
+    {
+      "waypoint_id": "multiply-community",
+      "my_pathway_label": "Multiply Gospel Community",
+      "display_name": "Advancing God's Movement",
+      "stage": "outward",
+      "type": "cohort-based",
+      "for": "Those leading and multiplying disciple-making ministries",
+      "summary": "Be mentored and equipped to build a disciple-making culture in your ministry area. This is the part where you begin to build God's movement.",
+      "full_description": "In this final stage, you are mentored and equipped to build a disciple-making culture in your ministry area. We walk through the five phases of Jesus' ministryâ€”not just for learning, but for multiplying. This is not the end of the journeyâ€”it's the part where you begin to build God's movement.",
+      "prerequisites_recommended": ["baptism-membership", "spiritual-rhythms", "disciplemaking"],
+      "prerequisites_hard": [],
+      "next_steps": [],
+      "hotspots": [
+        {
+          "label": "Sonlife Strategy",
+          "position": { "x": 78.0, "y": 41.0, "width": 10.0, "height": 5.0 },
+          "note": "Yellow directional sign"
+        },
+        {
+          "label": "Mountains / Phases",
+          "position": { "x": 75.0, "y": 8.0, "width": 20.0, "height": 25.0 },
+          "note": "Mountain range with phase labels"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "strategy",
+          "name": "SonLife Strategy",
+          "format": "Group",
+          "duration": "8 hours",
+          "description": "Sonlife Seminar on Five phases of Jesus' ministry for multiplication",
+          "cta_url": "",
+          "is_primary": true
+        },
+        {
+          "track_id": "foundation",
+          "name": "Foundation of Ministry",
+          "format": "Group",
+          "duration": "6 hours",
+          "description": "Workshop on Building disciple-making culture in your ministry",
+          "cta_url": "",
+          "is_primary": false
+        },
+        {
+          "track_id": "foundation-cohort",
+          "name": "Coaching Cohort on Foundation of Ministry",
+          "format": "Group",
+          "duration": "8 weeks",
+          "description": "Coaching after Building disciple-making culture in your ministry",
+          "cta_url": "",
+          "is_primary": false
+        }
+      ]
+    }
+  ],
+  "supplemental_hotspots": [
+    {
+      "hotspot_id": "missional-community",
+      "label": "Missional Community",
+      "position": { "x": 66.0, "y": 21.0, "width": 10.0, "height": 6.0 },
+      "note": "Tents area - ongoing involvement, not a waypoint",
+      "action": "info-only",
+      "description": "Missional Communities are ongoing groups where disciples live out the gospel together in their neighborhoods and networks."
+    }
+  ]
+}
